@@ -1,0 +1,7 @@
+# Error-handling test. Writes a marker to stderr and exits 3.
+rule all:
+    input: "fail.txt"
+
+rule fail:
+    output: "fail.txt"
+    shell: "echo WES_ERROR_TEST_MARKER >&2; exit 3"

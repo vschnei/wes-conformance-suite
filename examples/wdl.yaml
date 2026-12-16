@@ -1,0 +1,27 @@
+# WDL 1.0 workflows sent as attachments.
+name: my-wes-wdl
+base_url: http://localhost:8080/ga4gh/wes/v1
+wes_version: "1.0.0"
+workflows:
+  hello:
+    workflow_type: WDL
+    workflow_type_version: "1.0"     # quote versions: YAML reads 1.10 as the number 1.1
+    workflow_url: hello.wdl
+    workflow_params: {hello.message: Hello World}
+    attachments: [../workflows/wdl/hello.wdl]
+  slow:
+    workflow_type: WDL
+    workflow_type_version: "1.0"
+    workflow_url: sleep.wdl
+    workflow_params: {sleeper.seconds: 600}
+    attachments: [../workflows/wdl/sleep.wdl]
+  failing:
+    workflow_type: WDL
+    workflow_type_version: "1.0"
+    workflow_url: fail.wdl
+    attachments: [../workflows/wdl/fail.wdl]
+  broken:
+    workflow_type: WDL
+    workflow_type_version: "1.0"
+    workflow_url: broken.wdl
+    attachments: [../workflows/wdl/broken.wdl]

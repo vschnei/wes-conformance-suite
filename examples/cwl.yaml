@@ -1,0 +1,31 @@
+# CWL workflows sent as attachments (multipart/form-data, as the WES specification requires).
+# Run:  wes-conformance run examples/cwl.yaml
+name: my-wes-cwl
+base_url: http://localhost:8080/ga4gh/wes/v1
+wes_version: "1.1.0"
+# headers: {Authorization: "Bearer ${WES_TOKEN}"}   # ${VAR} is read from the environment
+workflows:
+  hello:    # writes "Hello World" to hello.txt; must end COMPLETE
+    workflow_type: CWL
+    workflow_type_version: v1.0
+    workflow_url: hello.cwl          # the name of an attachment
+    workflow_params: {message: Hello World}
+    attachments: [../workflows/cwl/hello.cwl]
+  slow:     # sleeps 600 s; used for the cancel test
+    workflow_type: CWL
+    workflow_type_version: v1.0
+    workflow_url: sleep.cwl
+    workflow_params: {seconds: 600}
+    attachments: [../workflows/cwl/sleep.cwl]
+  failing:  # writes WES_ERROR_TEST_MARKER to stderr and exits 3
+    workflow_type: CWL
+    workflow_type_version: v1.0
+    workflow_url: fail.cwl
+    workflow_params: {message: unused}
+    attachments: [../workflows/cwl/fail.cwl]
+  broken:   # not a valid CWL document
+    workflow_type: CWL
+    workflow_type_version: v1.0
+    workflow_url: broken.cwl
+    workflow_params: {message: unused}
+    attachments: [../workflows/cwl/broken.cwl]

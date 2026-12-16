@@ -1,0 +1,6 @@
+rule all:
+    input: ["broken.txt"
+
+rule broken
+    output "broken.txt"
+    shell: "echo

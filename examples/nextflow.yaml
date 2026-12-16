@@ -1,0 +1,28 @@
+# Nextflow DSL2 workflows sent as attachments. Use the workflow_type your server advertises
+# in GET /service-info (e.g. NFL or NEXTFLOW).
+name: my-wes-nextflow
+base_url: http://localhost:8080/ga4gh/wes/v1
+wes_version: "1.1.0"
+workflows:
+  hello:
+    workflow_type: NFL
+    workflow_type_version: DSL2
+    workflow_url: hello.nf
+    workflow_params: {message: Hello World}
+    attachments: [../workflows/nextflow/hello.nf]
+  slow:
+    workflow_type: NFL
+    workflow_type_version: DSL2
+    workflow_url: sleep.nf
+    workflow_params: {seconds: 600}
+    attachments: [../workflows/nextflow/sleep.nf]
+  failing:
+    workflow_type: NFL
+    workflow_type_version: DSL2
+    workflow_url: fail.nf
+    attachments: [../workflows/nextflow/fail.nf]
+  broken:
+    workflow_type: NFL
+    workflow_type_version: DSL2
+    workflow_url: broken.nf
+    attachments: [../workflows/nextflow/broken.nf]

@@ -1,0 +1,9 @@
+MESSAGE = config.get("message", "Hello World")
+
+rule all:
+    input: "hello.txt"
+
+rule say_hello:
+    output: "hello.txt"
+    params: msg=MESSAGE
+    shell: "echo '{params.msg}' > {output}"

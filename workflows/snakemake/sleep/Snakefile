@@ -1,0 +1,9 @@
+SECONDS = config.get("seconds", 600)
+
+rule all:
+    input: "slept.txt"
+
+rule do_sleep:
+    output: "slept.txt"
+    params: s=SECONDS
+    shell: "sleep {params.s} && touch {output}"

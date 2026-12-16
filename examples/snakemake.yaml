@@ -1,0 +1,28 @@
+# Snakemake workflows sent as an attachment named Snakefile. workflow_type_version is the
+# Snakemake version your server advertises.
+name: my-wes-snakemake
+base_url: http://localhost:8080/ga4gh/wes/v1
+wes_version: "1.1.0"
+workflows:
+  hello:
+    workflow_type: SMK
+    workflow_type_version: "9.16.3"
+    workflow_url: Snakefile
+    workflow_params: {message: Hello World}
+    attachments: [{path: ../workflows/snakemake/hello/Snakefile, name: Snakefile}]
+  slow:
+    workflow_type: SMK
+    workflow_type_version: "9.16.3"
+    workflow_url: Snakefile
+    workflow_params: {seconds: 600}
+    attachments: [{path: ../workflows/snakemake/sleep/Snakefile, name: Snakefile}]
+  failing:
+    workflow_type: SMK
+    workflow_type_version: "9.16.3"
+    workflow_url: Snakefile
+    attachments: [{path: ../workflows/snakemake/fail/Snakefile, name: Snakefile}]
+  broken:
+    workflow_type: SMK
+    workflow_type_version: "9.16.3"
+    workflow_url: Snakefile
+    attachments: [{path: ../workflows/snakemake/broken/Snakefile, name: Snakefile}]
