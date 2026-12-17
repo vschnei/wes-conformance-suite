@@ -151,6 +151,19 @@ write exactly `WES_ERROR_TEST_MARKER` to stderr.
 `workflow_url`, and if necessary `workflow_engine_parameters`. C09 needs an output whose name or content mentions
 `hello`, so the hello workflow must publish `hello.txt` as an output.
 
+For Nextflow, this repository can be used directly: its [`nextflow.config`](nextflow.config) sets
+`manifest.mainScript` to `workflows/nextflow/hello.nf`, which publishes `hello.txt` to `params.outdir`. Pin a
+commit:
+
+```yaml
+  hello:
+    workflow_type: NFL
+    workflow_type_version: DSL2
+    workflow_url: https://github.com/vschnei/wes-conformance-suite
+    workflow_params: {message: Hello World}
+    workflow_engine_parameters: {revision: <full commit SHA>}
+```
+
 ## Checks
 
 Outcomes:
